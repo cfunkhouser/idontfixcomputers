@@ -1,0 +1,20 @@
+[tools]
+go = "1.27.4"
+hugo = "0.170.1"
+
+[env]
+# Build against the theme checkout next to this repo instead of the published
+# module. Run tasks with HUGO_MODULE_REPLACEMENTS="" to use the published one.
+HUGO_MODULE_REPLACEMENTS = "github.com/cfunkhouser/idontthemewebsites -> {{config_root}}/../idontthemewebsites"
+
+[tasks.serve]
+description = "Run the Hugo dev server, including drafts"
+run = "hugo server --buildDrafts"
+
+[tasks.build]
+description = "Build the site into public/"
+run = "hugo --gc --minify"
+
+[tasks.update-theme]
+description = "Update the theme module to its latest published version"
+run = "HUGO_MODULE_REPLACEMENTS= hugo mod get -u github.com/cfunkhouser/idontthemewebsites && hugo mod tidy"
