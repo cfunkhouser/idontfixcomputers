@@ -3,7 +3,7 @@ title: "New Lab Infrastructure: Part 1.5"
 description: In which Christian remembers that self-signed certificates are a
   bad idea, and gets Let's Encrypt working on a Samba 4 AD DC.
 date: 2019-12-02T20:58:18-05:00
-draft: false
+draft: true
 tags: ["domain controller", "home lab", "samba", "letsencrypt"]
 ---
 
