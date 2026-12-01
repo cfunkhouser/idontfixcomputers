@@ -25,6 +25,9 @@ resource "cloudflare_dns_record" "apex" {
 # (gw-listen-to-this) are unaffected:
 #   1. Anything on the apex -> https://www, keeping the path and query string.
 #   2. Plain-HTTP requests to www -> https://www.
+#   3. www paths without a trailing slash or file extension -> path + "/".
+#      Otherwise Cloud Storage answers /thing with a redirect to
+#      http://www.../thing/index.html.
 resource "cloudflare_ruleset" "redirects" {
   count = var.cloudflare_cutover ? 1 : 0
 
@@ -59,6 +62,21 @@ resource "cloudflare_ruleset" "redirects" {
           status_code = 301
           target_url = {
             expression = "concat(\"https://${local.site_host}\", http.request.uri.path)"
+          }
+          preserve_query_string = true
+        }
+      }
+    },
+    {
+      ref         = "www_trailing_slash"
+      description = "Add the trailing slash to ${local.site_host} directory paths"
+      expression  = "(http.host eq \"${local.site_host}\" and not ends_with(http.request.uri.path, \"/\") and not http.request.uri.path contains \".\")"
+      action      = "redirect"
+      action_parameters = {
+        from_value = {
+          status_code = 301
+          target_url = {
+            expression = "concat(\"https://${local.site_host}\", http.request.uri.path, \"/\")"
           }
           preserve_query_string = true
         }

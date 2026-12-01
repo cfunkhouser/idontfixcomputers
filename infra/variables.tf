@@ -36,5 +36,5 @@ variable "cloudflare_cutover" {
     the apex to www, and force HTTPS.
   EOT
   type        = bool
-  default     = false
+  default     = true
 }
