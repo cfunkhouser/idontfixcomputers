@@ -12,4 +12,6 @@ run = "hugo --gc --minify"
 
 [tasks.update-theme]
 description = "Update the theme module to its latest published version"
-run = "HUGO_MODULE_REPLACEMENTS= hugo mod get -u github.com/cfunkhouser/idontthemewebsites && hugo mod tidy"
+# env -u, not an empty value: hugo mod tidy drops the theme from go.mod when
+# HUGO_MODULE_REPLACEMENTS is set but empty.
+run = "env -u HUGO_MODULE_REPLACEMENTS sh -c 'hugo mod get -u github.com/cfunkhouser/idontthemewebsites && hugo mod tidy'"
