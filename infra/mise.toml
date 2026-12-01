@@ -1,0 +1,6 @@
+# Tools for running OpenTofu by hand. CI runs mise from the repo root, so it
+# never loads this file or installs these.
+[tools]
+1password-cli = "latest"
+gcloud = "latest"
+opentofu = "1.13.11"

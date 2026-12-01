@@ -1,7 +1,6 @@
 [tools]
 go = "1.27.4"
 hugo = "0.170.1"
-gcloud = "latest"
 
 [tasks.serve]
 description = "Run the Hugo dev server, including drafts"
